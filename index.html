@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYZO | DonutSMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ef3434;--red2:#ff5555;--bg:#080808;--panel:#121212;--text:#fff;--muted:#929292}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#54111133,transparent 55%),radial-gradient(ellipse at 100% 80%,#26090922,transparent 45%)}
+nav{position:fixed;top:0;width:100%;z-index:100;height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;background:#080808d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0d}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}.logo span{color:var(--red)}
+.nav-links{display:flex;gap:30px}.nav-links a{text-decoration:none;color:#aaa;font-size:13px;font-weight:600;transition:.3s}.nav-links a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 70px;position:relative}
+.hero-content{animation:appear 1.2s ease}
+.tag{display:inline-block;border:1px solid #ef343455;color:var(--red2);background:#ef343414;padding:9px 18px;border-radius:30px;font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:25px}
+.hero h1{font-size:clamp(65px,12vw,125px);font-weight:900;letter-spacing:-7px;line-height:1}.hero h1 span{color:var(--red);text-shadow:0 0 45px #ef343455}
+.hero p{color:var(--muted);font-size:15px;margin-top:25px;letter-spacing:1px}
+.hero-buttons{display:flex;justify-content:center;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{padding:15px 25px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:800;transition:.3s}
+.btn-primary{background:var(--red);color:white;box-shadow:0 0 25px #ef343433}.btn-secondary{border:1px solid #333;color:white;background:#ffffff08}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #ef343433}
+.scroll{position:absolute;bottom:30px;color:#666;font-size:10px;letter-spacing:3px}
+section{padding:110px 9%;scroll-margin-top:70px}
+.section-label{color:var(--red);font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:14px}
+.section-title{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-2px;margin-bottom:45px}.section-title span{color:var(--red)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-text{color:#999;font-size:14px;line-height:2}.about-text strong{color:white}
+.profile-card{background:linear-gradient(145deg,#191919,#0c0c0c);border:1px solid #ffffff12;padding:35px;border-radius:18px;position:relative;overflow:hidden}
+.profile-card::after{content:"";position:absolute;width:180px;height:180px;background:#ef34341a;filter:blur(65px);right:-40px;top:-40px}
+.avatar{width:75px;height:75px;border-radius:15px;background:#222;border:2px solid var(--red);object-fit:cover}
+.profile-card h3{margin-top:20px;font-size:25px}.profile-card p{color:#888;font-size:12px;margin-top:7px}
+.profile-info{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid #ffffff15;font-size:12px}.profile-info span{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.stat{background:#121212;border:1px solid #ffffff0c;padding:25px;border-radius:12px;transition:.3s}.stat:hover{border-color:#ef343466;transform:translateY(-5px)}
+.stat h3{color:var(--red);font-size:27px;font-weight:900}.stat p{color:#777;font-size:11px;margin-top:8px;letter-spacing:1px}
+.skin-box{background:radial-gradient(circle,#291010,#101010 70%);border:1px solid #ffffff12;border-radius:20px;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#skin-canvas{width:100%;height:370px;cursor:grab}.skin-caption{color:#777;font-size:11px;padding:15px;letter-spacing:1px}
+.gallery-filters{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.filter{background:#151515;color:#888;border:1px solid #292929;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:800;transition:.3s}
+.filter.active,.filter:hover{color:white;background:var(--red);border-color:var(--red)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-item{height:220px;background:linear-gradient(145deg,#252525,#111);border:1px solid #ffffff10;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;animation:galleryIn .6s both}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.5s}.gallery-item:hover img{transform:scale(1.09)}
+.gallery-item::after{content:"AGRANDIR ↗";position:absolute;bottom:15px;left:15px;font-size:10px;font-weight:900;color:white;opacity:0;transition:.3s}.gallery-item:hover::after{opacity:1}
+.gallery-placeholder{display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#777;font-size:12px}
+.gallery-placeholder span{font-size:35px;color:var(--red)}
+.lightbox{position:fixed;inset:0;z-index:300;background:#000e;backdrop-filter:blur(15px);display:none;align-items:center;justify-content:center;padding:25px}
+.lightbox.open{display:flex;animation:appear .3s}.lightbox img{max-width:90%;max-height:85vh;border-radius:12px;object-fit:contain}
+.close-lightbox{position:absolute;top:25px;right:35px;font-size:35px;color:white;background:none;border:none;cursor:pointer}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.social-card{padding:30px;background:#121212;border:1px solid #ffffff12;border-radius:13px;text-decoration:none;color:white;transition:.3s}
+.social-card:hover{transform:translateY(-6px);border-color:var(--red)}.social-card h3{font-size:17px}
+.social-card p{color:#777;font-size:11px;margin-top:12px}
+footer{border-top:1px solid #ffffff10;padding:35px 9%;display:flex;justify-content:space-between;align-items:center;color:#666;font-size:11px}
+footer strong{color:var(--red)}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes galleryIn{from{opacity:0;transform:scale(.94) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.snowflake{position:fixed;top:-20px;color:#ffffff25;pointer-events:none;z-index:0;animation:snowFall linear infinite}
+@keyframes snowFall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:800px){nav{padding:0 6%}.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;background:#101010;padding:25px;flex-direction:column;gap:22px}.nav-links.show{display:flex}.menu-btn{display:block}section{padding:85px 6%}.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.socials{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero h1{letter-spacing:-4px}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.gallery-item{height:230px}footer{flex-direction:column;gap:15px}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">RYZO<span>.</span></div>
+<div class="nav-links" id="navLinks">
+<a href="#home">ACCUEIL</a><a href="#about">À PROPOS</a><a href="#skin">MON SKIN</a><a href="#gallery">GALERIE</a><a href="#socials">RÉSEAUX</a>
+</div>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu">☰</button>
+</nav>
+
+<header class="hero" id="home">
+<div class="hero-content">
+<div class="tag">✦ BIENVENUE SUR MON SITE ✦</div>
+<h1>RY<span>ZO</span></h1>
+<p>JOUEUR MINECRAFT • DONUTSMP • CRÉATEUR</p>
+<div class="hero-buttons"><a href="#about" class="btn btn-primary">DÉCOUVRIR</a><a href="#gallery" class="btn btn-secondary">MA GALERIE</a></div>
+</div>
+<div class="scroll">SCROLL POUR EXPLORER ↓</div>
+</header>
+
+<section id="about">
+<div class="reveal"><div class="section-label">01 / PRÉSENTATION</div><h2 class="section-title">QUI SUIS-<span>JE ?</span></h2></div>
+<div class="about-grid reveal">
+<div class="about-text">
+<p>Salut ! Moi c'est <strong>RYZO</strong>, joueur Minecraft et passionné par l'univers du gaming.<br><br>Je joue principalement sur <strong>DonutSMP</strong>, où je développe mon aventure, construis mes projets et partage mes expériences.<br><br>Bienvenue sur mon espace personnel ! Tu peux retrouver ici mes informations, mon skin, mes captures d'écran et mes réseaux.</p>
+<div class="stats">
+<div class="stat"><h3>RYZO</h3><p>PSEUDO</p></div><div class="stat"><h3>59</h3><p>IDENTIFIANT</p></div><div class="stat"><h3>MC</h3><p>JEU PRINCIPAL</p></div>
+</div>
+</div>
+<div class="profile-card">
+<img class="avatar" src="https://mc-heads.net/avatar/Ryzo_59/150" alt="Avatar Minecraft de Ryzo">
+<h3>Ryzo_59</h3><p>Joueur Minecraft • DonutSMP</p>
+<div class="profile-info"><div>PLATEFORME</div><span>JAVA EDITION</span></div>
+<div class="profile-info"><div>SERVEUR</div><span>DONUTSMP</span></div>
+</div>
+</div>
+</section>
+
+<section id="skin">
+<div class="reveal"><div class="section-label">02 / PERSONNAGE</div><h2 class="section-title">MON <span>SKIN</span></h2></div>
+<div class="skin-box reveal"><canvas id="skin-canvas"></canvas><div class="skin-caption">RYZO_59 • MINECRAFT CHARACTER</div></div>
+</section>
+
+<section id="gallery">
+<div class="reveal"><div class="section-label">03 / SOUVENIRS</div><h2 class="section-title">MA <span>GALERIE</span></h2></div>
+<div class="gallery-filters reveal">
+<button class="filter active" onclick="filterGallery('all',this)">TOUS</button><button class="filter" onclick="filterGallery('screens',this)">SCREENS</button><button class="filter" onclick="filterGallery('medal',this)">MEDAL</button>
+</div>
+<div class="gallery" id="galleryGrid">
+<div class="gallery-item" data-category="screens"><div class="gallery-placeholder"><span>＋</span>SCREEN 01</div></div>
+<div class="gallery-item" data-category="screens"><div class="gallery-placeholder"><span>＋</span>SCREEN 02</div></div>
+<div class="gallery-item" data-category="screens"><div class="gallery-placeholder"><span>＋</span>SCREEN 03</div></div>
+<div class="gallery-item" data-category="medal"><div class="gallery-placeholder"><span>✦</span>MEDAL 01</div></div>
+<div class="gallery-item" data-category="medal"><div class="gallery-placeholder"><span>✦</span>MEDAL 02</div></div>
+<div class="gallery-item" data-category="medal"><div class="gallery-placeholder"><span>✦</span>MEDAL 03</div></div>
+</div>
+</section>
+
+<section id="socials">
+<div class="reveal"><div class="section-label">04 / RETROUVE-MOI</div><h2 class="section-title">MES <span>RÉSEAUX</span></h2></div>
+<div class="socials reveal">
+<a class="social-card" href="https://www.tiktok.com/@ryzo_59_" target="_blank" rel="noopener"><h3>♬ TikTok</h3><p>@ryzo_59_</p></a>
+<a class="social-card" href="https://www.youtube.com/@Ryzo_59" target="_blank" rel="noopener"><h3>▶ YouTube</h3><p>@Ryzo_59</p></a>
+<a class="social-card" href="https://discord.gg/DvWFdpgnN" target="_blank" rel="noopener"><h3>◈ Discord</h3><p>Rejoindre La Ryzox</p></a>
+</div>
+</section>
+
+<footer><div>© 2026 <strong>RYZO</strong> — TOUS DROITS RÉSERVÉS</div><div>FAIT AVEC PASSION ♥</div></footer>
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button class="close-lightbox" onclick="closeLightbox(event)" aria-label="Fermer">×</button><img id="lightboxImage" src="" alt="Image agrandie"></div>
+
+<script>
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('show')}
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('show')));
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function filterGallery(category,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));button.classList.add('active');
+ document.querySelectorAll('.gallery-item').forEach(item=>{item.style.display=category==='all'||item.dataset.category===category?'block':'none'});
+}
+function openLightbox(src){document.getElementById('lightboxImage').src=src;document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(event){if(event.target.id==='lightbox'||event.target.classList.contains('close-lightbox'))document.getElementById('lightbox').classList.remove('open')}
+document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{const img=item.querySelector('img');if(img)openLightbox(img.src)}));
+for(let i=0;i<25;i++){const snow=document.createElement('div');snow.className='snowflake';snow.textContent='✦';snow.style.left=Math.random()*100+'vw';snow.style.animationDuration=(8+Math.random()*12)+'s';snow.style.animationDelay=(-Math.random()*15)+'s';snow.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(snow)}
+</script>
+<script type="module">
+import * as skinview3d from 'https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/+esm';
+const canvas=document.getElementById('skin-canvas');
+const viewer=new skinview3d.SkinViewer({canvas,width:500,height:370,skin:'https://mc-heads.net/skin/Ryzo_59'});
+viewer.controls.enableRotate=true;viewer.controls.enableZoom=false;viewer.controls.enablePan=false;
+viewer.animation=new skinview3d.WalkingAnimation();viewer.animation.speed=.7;viewer.autoRotate=true;viewer.autoRotateSpeed=.5;
+</script>
+</body>
+</html>
