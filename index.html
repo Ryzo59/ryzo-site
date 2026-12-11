@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090606">
+<title>RYZO — Univers Minecraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e11d2e;--red2:#ff4655;--bg:#090707;--panel:#130e0f;--line:#6d2028;--white:#f7f2f1;--muted:#b7aeb0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{overflow-x:hidden}
+button{font:inherit}
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+ radial-gradient(ellipse at 18% 55%,rgba(115,13,22,.55),transparent 42%),
+ radial-gradient(ellipse at 78% 48%,rgba(20,12,12,.8),transparent 50%),
+ linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.82)),
+ repeating-linear-gradient(0deg,transparent 0 118px,rgba(160,103,71,.10) 119px 124px,rgba(0,0,0,.5) 125px 132px),
+ repeating-linear-gradient(90deg,rgba(80,45,33,.12) 0 7px,transparent 7px 52px);
+}
+.backdrop:before,.backdrop:after{content:"";position:absolute;inset:0;pointer-events:none}
+.backdrop:before{background:
+ repeating-linear-gradient(90deg,transparent 0 28px,rgba(183,125,81,.13) 29px 31px,transparent 32px 57px),
+ repeating-linear-gradient(0deg,transparent 0 34px,rgba(195,132,88,.13) 35px 37px,transparent 38px 61px);
+ mask-image:linear-gradient(90deg,#000 0%,transparent 42%,transparent 72%,#000 100%);opacity:.5}
+.backdrop:after{background:radial-gradient(ellipse,transparent 20%,rgba(0,0,0,.72) 100%),linear-gradient(90deg,rgba(95,0,12,.28),transparent 55%)}
+.ambient{position:fixed;inset:0;z-index:1;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.35);opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(25px) scale(.5);opacity:0}20%{opacity:.65}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+header{position:relative;z-index:5;text-align:center;padding:24px 16px 0}
+.brand{font-family:Oswald,Impact,sans-serif;font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:1px;line-height:1;text-transform:uppercase;text-shadow:0 4px 20px #000}
+.brand span{color:var(--red)}
+.tagline{margin:9px 0 0;color:#e0d9d9;font-size:14px}
+.tagline strong{color:#fff}
+.stage{position:relative;z-index:3;max-width:1450px;height:min(760px,calc(100vh - 105px));min-height:590px;margin:0 auto}
+.character-wrap{position:absolute;left:2%;bottom:-1%;width:min(39vw,470px);height:84%;display:flex;align-items:flex-end;justify-content:center;z-index:4;pointer-events:none}
+#ryzo-skin{width:100%;height:100%;filter:drop-shadow(0 22px 35px rgba(0,0,0,.65))}
+.character-glow{position:absolute;bottom:2%;left:10%;width:75%;height:15%;background:rgba(160,13,28,.32);filter:blur(35px);border-radius:50%}
+.hint{position:absolute;left:4%;bottom:18px;color:#b5a7a8;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:6}
+.hub{position:absolute;left:59%;top:52%;width:min(650px,58vw,calc(100vh - 190px));height:auto;aspect-ratio:1/1;max-height:none;transform:translate(-50%,-50%);z-index:5;overflow:visible}
+.orbit{position:absolute;inset:7%;width:86%;height:86%;border:1px dashed rgba(189,39,52,.35);border-radius:50%;animation:orbit 50s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:9%;border:1px solid rgba(185,34,47,.12);border-radius:50%}
+.orbit:after{inset:21%;border-style:dotted}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.connector{position:absolute;left:50%;top:50%;height:1px;width:40%;transform-origin:left center;background:linear-gradient(90deg,rgba(223,35,51,.55),rgba(223,35,51,.04));z-index:0;pointer-events:none}
+.center-button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:39%;aspect-ratio:1;border:1px solid rgba(220,35,49,.3);border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b080a,#080607 72%);box-shadow:0 0 55px rgba(139,0,18,.2),inset 0 0 35px rgba(130,0,16,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;z-index:2;transition:.35s}
+.center-button:hover{box-shadow:0 0 75px rgba(220,25,45,.3),inset 0 0 40px rgba(130,0,16,.22);transform:translate(-50%,-50%) scale(1.035)}
+.center-icon{font-size:27px;color:var(--red2)}
+.center-button strong{font-family:Oswald,sans-serif;font-size:clamp(17px,2.1vw,27px);letter-spacing:1px;text-transform:uppercase}
+.center-button small{color:#9e9294;font-size:10px;letter-spacing:1px}
+.nav-item{position:absolute;z-index:3;min-width:150px;min-height:58px;padding:10px 16px 10px 11px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(110deg,rgba(18,12,13,.97),rgba(9,7,8,.95));color:#f7eeee;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.nav-item:hover,.nav-item:focus-visible,.nav-item.active{border-color:rgba(255,55,70,.85);background:linear-gradient(110deg,rgba(75,9,17,.98),rgba(16,8,10,.98));box-shadow:0 0 25px rgba(220,24,44,.22);filter:brightness(1.18)}
+.nav-item .ico{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:10px;background:rgba(169,13,30,.19);border:1px solid rgba(227,39,57,.16);color:#ff6672;font-size:18px}
+.nav-item .txt{font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
+.item-about{left:50%;top:-2%;transform:translateX(-50%)}.item-home{right:-3%;top:17%}.item-social{left:-3%;top:40%}.item-gallery{right:-3%;top:43%}.item-stats{left:0;bottom:12%}.item-game{right:0;bottom:12%}.item-contact{left:50%;bottom:-2%;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.76);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{position:relative;width:min(760px,100%);max-height:min(80vh,750px);overflow:auto;border:1px solid rgba(225,29,46,.42);border-radius:20px;background:linear-gradient(145deg,rgba(28,15,17,.98),rgba(8,7,8,.99));box-shadow:0 25px 100px #000;padding:clamp(24px,5vw,48px)}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.close{position:absolute;right:18px;top:14px;width:38px;height:38px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;color:#fff;font-size:24px;cursor:pointer}
+.panel-kicker{color:var(--red2);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.panel h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(30px,5vw,46px);margin:10px 45px 16px 0}
+.panel p{color:#c3b9ba;line-height:1.8;font-size:14px}
+.page-lead{padding:20px 22px;margin:5px 0 24px;border:1px solid rgba(225,29,46,.2);border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:linear-gradient(100deg,rgba(140,12,27,.13),rgba(255,255,255,.025))}.page-lead p{margin:10px 0 0}.lead-tag{font-size:10px;font-weight:900;letter-spacing:2px;color:#ff6975}.subheading{font-family:Oswald,sans-serif;font-size:18px;letter-spacing:1px;margin:27px 0 12px;color:#fff}.section-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 14px}.section-tab{border:1px solid #ffffff17;background:#111;color:#aaa;border-radius:8px;padding:11px 15px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer}.section-tab.active,.section-tab:hover{background:#a81122;color:#fff;border-color:#e52c40}.tab-content[hidden]{display:none}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.info-card{border:1px solid #ffffff12;background:#ffffff06;border-radius:12px;padding:17px}
+.info-card strong{display:block;color:#fff;font-size:13px;margin-bottom:7px}
+.info-card span{color:#a99fa0;font-size:12px;line-height:1.6}
+.panel-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.panel-links a,.panel-links button{color:#fff;text-decoration:none;background:#8e101e;border:1px solid #b72b39;border-radius:9px;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.panel-links a:hover,.panel-links button:hover{background:#c7192d}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.gallery-tile{min-height:105px;border:1px dashed #78303a;border-radius:10px;background:#ffffff06;display:grid;place-items:center;color:#b7aeb0;font-size:11px;text-align:center;padding:10px}
+footer{position:relative;z-index:4;text-align:center;padding:0 12px 16px;color:#827779;font-size:10px;letter-spacing:1.5px}
+@media(max-width:900px){.stage{height:auto;min-height:880px}.character-wrap{left:0;bottom:0;width:42%;height:48%;opacity:.9}.hub{left:60%;top:45%;width:min(590px,76vw,calc(100vh - 240px));height:auto;aspect-ratio:1/1}.hint{bottom:12px}.nav-item{min-width:125px;min-height:49px;padding:7px 10px;gap:8px;border-radius:12px}.nav-item .ico{width:30px;height:30px;flex-basis:30px}.nav-item .txt{font-size:12px}.item-about{left:50%;top:-2%;transform:translateX(-50%)}.item-social{left:-3%;top:40%}.item-contact{left:50%;bottom:-2%;transform:translateX(-50%)}}
+@media(max-width:600px){header{padding-top:20px}.tagline{font-size:11px}.stage{min-height:900px}.character-wrap{width:48%;height:34%;left:-5%;bottom:0}.hub{left:57%;top:42%;width:min(94vw,calc(100vh - 300px));height:auto;aspect-ratio:1/1}.center-button{width:34%}.center-button strong{font-size:16px}.center-button small{font-size:8px}.nav-item{min-width:0;width:43%;min-height:45px;padding:6px 8px;gap:7px}.nav-item .ico{width:27px;height:27px;flex-basis:27px;font-size:14px}.nav-item .txt{font-size:11px}.item-about{left:50%;top:-3%;transform:translateX(-50%)}.item-home{right:-2%;top:18%}.item-social{left:-3%;top:42%}.item-gallery{right:-3%;top:45%}.item-stats{left:-2%;bottom:13%}.item-game{right:-2%;bottom:13%}.item-contact{left:50%;bottom:-3%;transform:translateX(-50%)}.hint{left:12px;bottom:8px;font-size:8px}.info-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="ambient" id="ambient"></div>
+<header>
+  <div class="brand">RYZO <span>59</span></div>
+  <p class="tagline">Un joueur. Un univers. Une seule règle : <strong>créer son aventure.</strong></p>
+</header>
+
+<main class="stage">
+  <div class="character-wrap">
+    <div class="character-glow"></div>
+    <canvas id="ryzo-skin" aria-label="Personnage Minecraft 3D de Ryzo"></canvas>
+  </div>
+  <div class="hint">Survole les éléments pour interagir · Clique pour découvrir</div>
+
+  <div class="hub" id="hub">
+    <div class="orbit"></div>
+    <div class="connector" style="transform:rotate(225deg)"></div>
+    <div class="connector" style="transform:rotate(315deg)"></div>
+    <div class="connector" style="transform:rotate(155deg)"></div>
+    <div class="connector" style="transform:rotate(25deg)"></div>
+    <div class="connector" style="transform:rotate(75deg)"></div>
+    <div class="connector" style="transform:rotate(105deg)"></div>
+    <button class="center-button" data-section="home" aria-label="Ouvrir l'accueil">
+      <span class="center-icon">◎</span><strong>Navigation</strong><small>ESPACE PERSONNEL</small>
+    </button>
+
+    <button class="nav-item item-about" data-section="about"><span class="ico">♙</span><span class="txt">À propos</span></button>
+    <button class="nav-item item-home" data-section="home"><span class="ico">⌂</span><span class="txt">Accueil</span></button>
+    <button class="nav-item item-social" data-section="social"><span class="ico">♧</span><span class="txt">Réseaux</span></button>
+    <button class="nav-item item-gallery" data-section="gallery"><span class="ico">▣</span><span class="txt">Galerie</span></button>
+    <button class="nav-item item-stats" data-section="stats"><span class="ico">◈</span><span class="txt">Statistiques</span></button>
+    <button class="nav-item item-game" data-section="minecraft"><span class="ico">⚒</span><span class="txt">Minecraft</span></button>
+    <button class="nav-item item-contact" data-section="contact"><span class="ico">✉</span><span class="txt">Contact</span></button>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="panel">
+    <button class="close" id="close-modal" aria-label="Fermer">×</button>
+    <div class="panel-kicker" id="modal-kicker">RYZO / ESPACE PERSONNEL</div>
+    <h2 id="modal-title">Bienvenue</h2>
+    <div id="modal-content"></div>
+  </div>
+</div>
+<footer>© 2026 RYZO · SITE PERSONNEL · MINECRAFT</footer>
+
+<script>
+const content={
+home:{kicker:"RYZO / ACCUEIL",title:"Bienvenue dans mon univers",html:`
+<div class="page-lead"><span class="lead-tag">✦ JOUEUR MINECRAFT & CRÉATEUR</span><p>Bienvenue dans l'univers de <strong>RYZO</strong>. Ce site rassemble mon aventure Minecraft, mes projets, mes statistiques, mes contenus et ma communauté.</p></div>
+<div class="section-tabs"><button class="section-tab active" data-tab="h1">MON UNIVERS</button><button class="section-tab" data-tab="h2">MES PROJETS</button><button class="section-tab" data-tab="h3">COMMUNAUTÉ</button></div>
+<div class="tab-content" id="h1"><div class="info-grid"><div class="info-card"><strong>MON PSEUDO</strong><span>Ryzo_59 — mon identité sur Minecraft.</span></div><div class="info-card"><strong>MON JEU PRINCIPAL</strong><span>Minecraft Java Edition.</span></div><div class="info-card"><strong>MON SERVEUR</strong><span>DonutSMP — serveur au cœur de mon aventure.</span></div><div class="info-card"><strong>MON CONTENU</strong><span>Gameplay, défis, progression et vidéos Minecraft.</span></div></div></div>
+<div class="tab-content" id="h2" hidden><div class="info-grid"><div class="info-card"><strong>DÉFIS MINECRAFT</strong><span>Des objectifs de progression et des aventures à suivre en épisodes.</span></div><div class="info-card"><strong>PROJETS WEB</strong><span>Création de sites et d'interfaces autour de mon identité RYZO.</span></div></div></div>
+<div class="tab-content" id="h3" hidden><div class="info-card"><strong>LA RYZOX</strong><span>Un espace pour retrouver la communauté, échanger et suivre les nouveautés.</span><div class="panel-links"><a href="https://discord.gg/DvWFdpgnN" target="_blank" rel="noopener">Rejoindre le Discord ↗</a></div></div></div>`},
+about:{kicker:"RYZO / PRÉSENTATION",title:"À propos de Ryzo",html:`
+<div class="page-lead"><span class="lead-tag">QUI SUIS-JE ?</span><p>Je suis <strong>RYZO</strong>, joueur Minecraft et créateur de contenu. Mon univers tourne autour du gaming, de Minecraft et de la création de projets numériques.</p></div>
+<h3 class="subheading">IDENTITÉ & UNIVERS</h3><div class="info-grid"><div class="info-card"><strong>PSEUDO EN JEU</strong><span>Ryzo_59</span></div><div class="info-card"><strong>JEU PRINCIPAL</strong><span>Minecraft — Java Edition</span></div><div class="info-card"><strong>SERVEUR SUIVI</strong><span>DonutSMP</span></div><div class="info-card"><strong>COMMUNAUTÉ</strong><span>La Ryzox — retrouvez les liens dans la rubrique Réseaux.</span></div></div>
+<h3 class="subheading">CE QUE TU TROUVERAS SUR CE SITE</h3><p>Une présentation de mon profil, mon skin Minecraft, mes statistiques modifiables, une galerie de captures et les liens vers mes plateformes.</p>`},
+social:{kicker:"RYZO / COMMUNAUTÉ",title:"Réseaux & communauté",html:`
+<div class="page-lead"><span class="lead-tag">RESTONS CONNECTÉS</span><p>Retrouve mes publications, mes vidéos et les espaces où discuter avec la communauté.</p></div>
+<div class="info-grid"><div class="info-card"><strong>TIKTOK</strong><span>Courtes vidéos et contenus autour de mon univers gaming.</span><div class="panel-links"><a href="https://www.tiktok.com/@ryzo_59_" target="_blank" rel="noopener">Voir @ryzo_59_ ↗</a></div></div><div class="info-card"><strong>YOUTUBE</strong><span>Vidéos, défis Minecraft et épisodes de progression.</span><div class="panel-links"><a href="https://www.youtube.com/@Ryzo_59" target="_blank" rel="noopener">Voir @Ryzo_59 ↗</a></div></div><div class="info-card"><strong>DISCORD</strong><span>Rejoindre la communauté La Ryzox et échanger.</span><div class="panel-links"><a href="https://discord.gg/DvWFdpgnN" target="_blank" rel="noopener">Rejoindre ↗</a></div></div></div>`},
+gallery:{kicker:"RYZO / GALERIE",title:"Screens & souvenirs",html:`
+<div class="page-lead"><span class="lead-tag">MES CAPTURES</span><p>Retrouve ici les meilleurs moments de mon aventure. Les cadres sont des emplacements à remplacer par tes propres images.</p></div>
+<div class="section-tabs"><button class="section-tab active" data-tab="g1">SCREENS</button><button class="section-tab" data-tab="g2">MEDAL</button></div>
+<div class="tab-content" id="g1"><div class="gallery-grid"><div class="gallery-tile">＋<br>AJOUTER UN SCREEN</div><div class="gallery-tile">＋<br>AJOUTER UN SCREEN</div><div class="gallery-tile">＋<br>AJOUTER UN SCREEN</div></div></div><div class="tab-content" id="g2" hidden><div class="gallery-grid"><div class="gallery-tile">✦<br>CLIP MEDAL</div><div class="gallery-tile">✦<br>CLIP MEDAL</div><div class="gallery-tile">✦<br>CLIP MEDAL</div></div></div>`},
+stats:{kicker:"RYZO / PROFIL DE JEU",title:"Statistiques & progression",html:`
+<div class="page-lead"><span class="lead-tag">PROFIL MINECRAFT</span><p>Les informations ci-dessous présentent mon profil et mes objectifs. Les valeurs susceptibles de changer sont volontairement laissées modifiables.</p></div>
+<div class="info-grid"><div class="info-card"><strong>PSEUDO</strong><span>Ryzo_59</span></div><div class="info-card"><strong>SERVEUR</strong><span>DonutSMP</span></div><div class="info-card"><strong>ÉDITION</strong><span>Java Edition</span></div><div class="info-card"><strong>SOLDE ACTUEL</strong><span>À RENSEIGNER</span></div></div>
+<h3 class="subheading">MES OBJECTIFS</h3><div class="info-grid"><div class="info-card"><strong>PROGRESSION</strong><span>Développer mon économie en jeu avec des méthodes durables.</span></div><div class="info-card"><strong>CRÉATION</strong><span>Partager mon aventure et mes défis en vidéo.</span></div></div>
+<div class="panel-links"><a href="https://donutstats.ink/player/Ryzo_59" target="_blank" rel="noopener">Consulter mon profil DonutStats ↗</a></div>`},
+minecraft:{kicker:"RYZO / MINECRAFT",title:"Mon aventure Minecraft",html:`
+<div class="page-lead"><span class="lead-tag">RYZO_59 · JAVA EDITION</span><p>Minecraft est le jeu principal de mon univers. Mon personnage est présenté en 3D sur la page d'accueil ; il reste face à l'écran et réagit aux éléments de navigation.</p></div>
+<h3 class="subheading">MON EXPÉRIENCE</h3><div class="info-grid"><div class="info-card"><strong>SERVEUR PRINCIPAL</strong><span>DonutSMP</span></div><div class="info-card"><strong>STYLE DE JEU</strong><span>Survie multijoueur, économie, farms et projets.</span></div><div class="info-card"><strong>PROJETS VIDÉO</strong><span>Défis de progression et aventures autour de l'économie du serveur.</span></div><div class="info-card"><strong>PSEUDO</strong><span>Ryzo_59</span></div></div>
+<div class="panel-links"><a href="https://namemc.com/profile/Ryzo_59" target="_blank" rel="noopener">Voir mon profil NameMC ↗</a><a href="https://donutstats.ink/player/Ryzo_59" target="_blank" rel="noopener">Voir mes statistiques ↗</a></div>`},
+contact:{kicker:"RYZO / CONTACT",title:"Contacter & rejoindre",html:`
+<div class="page-lead"><span class="lead-tag">UNE QUESTION ?</span><p>Pour discuter, suivre les nouveautés ou rejoindre la communauté, utilise les plateformes ci-dessous.</p></div>
+<div class="info-grid"><div class="info-card"><strong>DISCORD — LA RYZOX</strong><span>Le meilleur endroit pour rejoindre la communauté.</span><div class="panel-links"><a href="https://discord.gg/DvWFdpgnN" target="_blank" rel="noopener">Rejoindre le serveur ↗</a></div></div><div class="info-card"><strong>YOUTUBE</strong><span>Retrouve les vidéos et les projets.</span><div class="panel-links"><a href="https://www.youtube.com/@Ryzo_59" target="_blank" rel="noopener">Ouvrir la chaîne ↗</a></div></div></div>`}
+};
+const modal=document.getElementById('modal');
+const title=document.getElementById('modal-title');
+const kicker=document.getElementById('modal-kicker');
+const body=document.getElementById('modal-content');
+function openSection(key){const item=content[key]||content.home;kicker.textContent=item.kicker;title.textContent=item.title;body.innerHTML=item.html;modal.classList.add('open');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.section===key));body.querySelectorAll('.section-tab').forEach(tab=>tab.addEventListener('click',()=>{body.querySelectorAll('.section-tab').forEach(t=>t.classList.remove('active'));body.querySelectorAll('.tab-content').forEach(c=>c.hidden=true);tab.classList.add('active');const target=body.querySelector('#'+tab.dataset.tab);if(target)target.hidden=false;}));}
+function closeModal(){modal.classList.remove('open');document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'))}
+document.querySelectorAll('[data-section]').forEach(button=>{
+ button.addEventListener('mouseenter',()=>window.poseArm?.(button.dataset.section));
+ button.addEventListener('focus',()=>window.poseArm?.(button.dataset.section));
+ button.addEventListener('mouseleave',()=>window.poseArm?.('idle'));
+ button.addEventListener('blur',()=>window.poseArm?.('idle'));
+ button.addEventListener('click',()=>openSection(button.dataset.section));
+});
+document.getElementById('close-modal').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const ambient=document.getElementById('ambient');
+for(let i=0;i<34;i++){const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'%';p.style.top=(35+Math.random()*65)+'%';p.style.animationDuration=(9+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*20)+'s';ambient.appendChild(p)}
+</script>
+
+<script type="module">
+import * as skinview3d from 'https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/+esm';
+const canvas=document.getElementById('ryzo-skin');
+let viewer=null, poseFrame=0;
+try{
+ viewer=new skinview3d.SkinViewer({canvas,width:480,height:650,skin:'https://mc-heads.net/skin/Ryzo_59'});
+ viewer.controls.enableRotate=false;
+ viewer.controls.enableZoom=false;
+ viewer.controls.enablePan=false;
+ viewer.autoRotate=false;
+ viewer.animation=null;
+}catch(error){console.warn('Impossible de charger le skin 3D :',error)}
+const poses={
+ idle:{x:0.02,z:0.08},home:{x:-0.08,z:0.12},
+ about:{x:-0.55,z:1.05},social:{x:-0.35,z:1.32},
+ gallery:{x:-0.18,z:1.48},stats:{x:0.10,z:1.08},
+ minecraft:{x:-0.28,z:1.36},contact:{x:0.24,z:1.02}
+};
+function poseArm(section='idle'){
+ if(!viewer?.playerObject)return;
+ // Le bras gauche du personnage est à droite sur l'image lorsqu'il regarde le visiteur.
+ const arm=viewer.playerObject.leftArm||viewer.playerObject.rightArm;
+ if(!arm)return;
+ const target=poses[section]||poses.idle;
+ if(poseFrame)cancelAnimationFrame(poseFrame);
+ const fromX=arm.rotation.x,fromZ=arm.rotation.z,started=performance.now(),duration=420;
+ function step(now){
+  const t=Math.min(1,(now-started)/duration),ease=t*t*(3-2*t);
+  arm.rotation.x=fromX+(target.x-fromX)*ease;
+  arm.rotation.z=fromZ+(target.z-fromZ)*ease;
+  if(t<1)poseFrame=requestAnimationFrame(step);
+ }
+ poseFrame=requestAnimationFrame(step);
+}
+window.poseArm=poseArm;
+let idleStart=performance.now();
+function idleMotion(now){
+ if(viewer?.playerObject){
+  const player=viewer.playerObject;
+  if(!document.querySelector('.nav-item:hover,.nav-item:focus-visible,.nav-item.active')){
+   const arm=player.leftArm||player.rightArm;
+   if(arm){arm.rotation.x=poses.idle.x+Math.sin((now-idleStart)/850)*.035;arm.rotation.z=poses.idle.z+Math.sin((now-idleStart)/1100)*.035;}
+  }
+  if(player.head)player.head.rotation.x=Math.sin((now-idleStart)/1700)*.025;
+ }
+ requestAnimationFrame(idleMotion);
+}
+requestAnimationFrame(idleMotion);
+</script>
+</body>
+</html>
